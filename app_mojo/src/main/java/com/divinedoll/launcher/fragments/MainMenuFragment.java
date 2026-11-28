@@ -314,6 +314,11 @@ public class MainMenuFragment extends Fragment {
             updateText.setText(getString(R.string.fork_update_available, tag));
             updateBanner.setVisibility(View.VISIBLE);
             updateBanner.setOnClickListener(v -> {
+                String apk = com.divinedoll.launcher.utils.UpdateChecker.apkUrl();
+                if(apk != null) {
+                    com.divinedoll.launcher.utils.AppUpdater.prompt(requireActivity(), tag, apk);
+                    return;
+                }
                 try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))); }
                 catch (Exception ignored) {}
             });
@@ -551,7 +556,6 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        com.divinedoll.launcher.utils.UpdateCheck.run(requireActivity());
         view.post(this::runSetupWizard);
         refreshHome();
     }

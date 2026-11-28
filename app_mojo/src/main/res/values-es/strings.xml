@@ -955,6 +955,10 @@
     <string name="fork_update_message">DivineLauncher %1$s está disponible.</string>
     <string name="fork_update_view">Ver</string>
     <string name="fork_update_later">Luego</string>
+    <string name="fork_update_install">Actualizar</string>
+    <string name="fork_update_downloading">Descargando actualización… %1$d%%</string>
+    <string name="fork_update_failed">No se pudo descargar la actualización</string>
+    <string name="fork_update_allow">Permite instalar desde DivineLauncher y toca el aviso otra vez</string>
     <string name="fork_setup_title">Bienvenido a DivineLauncher</string>
     <string name="fork_setup_message">Vamos a configurarlo en unos pasos: elige tu color, tu paquete de botones y tu idioma. Después puedes cambiarlo todo en Apariencia.</string>
     <string name="fork_setup_start">Configurar</string>

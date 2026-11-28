@@ -19,7 +19,10 @@ public final class UpdateChecker {
     public static final String API = "https://api.github.com/repos/DivineDoll/DivineLauncher/releases?per_page=5";
     private static final Pattern TAG = Pattern.compile("debug-r(\\d+)-");
     private static boolean sChecked;
-    private static String[] sResult; // {tag, url} when an update exists
+    private static String[] sResult; // {tag, url, apkUrl} when an update exists
+
+    /** Direct link to the APK of the newest release, or null. */
+    public static String apkUrl() { return sResult == null ? null : sResult[2]; }
 
     public interface Callback { void onUpdate(String tag, String url); }
 
@@ -51,7 +54,14 @@ public final class UpdateChecker {
                         int run = Integer.parseInt(m.group(1));
                         if(run > best) {
                             best = run;
-                            sResult = new String[]{rel.getString("tag_name"), rel.getString("html_url")};
+                            String apk = null;
+                            JSONArray assets = rel.optJSONArray("assets");
+                            for(int a = 0; assets != null && a < assets.length(); a++) {
+                                JSONObject as = assets.getJSONObject(a);
+                                String an = as.optString("name");
+                                if(an.endsWith(".apk") && !an.contains("noruntime")) apk = as.optString("browser_download_url", null);
+                            }
+                            sResult = new String[]{rel.getString("tag_name"), rel.getString("html_url"), apk};
                         }
                     }
                 }

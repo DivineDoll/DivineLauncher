@@ -1146,6 +1146,10 @@
     <string name="fork_update_message">DivineLauncher %1$s is available.</string>
     <string name="fork_update_view">View</string>
     <string name="fork_update_later">Later</string>
+    <string name="fork_update_install">Update</string>
+    <string name="fork_update_downloading">Downloading update… %1$d%%</string>
+    <string name="fork_update_failed">Could not download the update</string>
+    <string name="fork_update_allow">Allow installing from DivineLauncher, then tap the banner again</string>
     <string name="fork_setup_title">Welcome to DivineLauncher</string>
     <string name="fork_setup_message">Let\'s set it up in a few steps: pick your color, your button pack and your language. You can change all of it later in Appearance.</string>
     <string name="fork_setup_start">Set up</string>
