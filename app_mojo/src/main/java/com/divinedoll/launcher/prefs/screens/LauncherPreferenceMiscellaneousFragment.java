@@ -52,6 +52,13 @@ public class LauncherPreferenceMiscellaneousFragment extends LauncherPreferenceF
             mMigrateLauncher.launch(null);
             return true;
         });
+        androidx.preference.EditTextPreference cfKey = findPreference("curseforge_bedrock_key");
+        if(cfKey != null) {
+            cfKey.setOnBindEditTextListener(editText -> {
+                editText.setSingleLine(true);
+                editText.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            });
+        }
         setupCacheClearPreference();
         setupMicrophoneRequestPreference();
         updateVisibility();

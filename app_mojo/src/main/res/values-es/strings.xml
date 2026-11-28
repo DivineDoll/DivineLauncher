@@ -356,7 +356,12 @@
     <string name="fork_banner_title">DivineLauncher</string>
     <string name="fork_mods_button">Mods</string>
     <string name="fork_mod_installed">Mod instalado en la instancia seleccionada</string>
+<<<<<<< HEAD
     <string name="fork_mod_installed_deps">Mod instalado con %d mods necesarios</string>
+=======
+    <string name="fork_cf_key_title">Clave API de CurseForge</string>
+    <string name="fork_cf_key_summary">Opcional. Pega tu propia clave para usar CurseForge en mods y contenido Bedrock. Déjalo vacío para usar la que trae esta versión.</string>
+>>>>>>> Feat[settings]: CurseForge API key field in Miscellaneous settings
     <string name="fork_mod_no_download">Este mod no permite la descarga directa</string>
     <string name="fork_tab_mods">Mods</string>
     <string name="fork_tab_modpacks">Modpacks</string>
