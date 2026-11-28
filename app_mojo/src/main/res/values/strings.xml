@@ -1195,4 +1195,25 @@
     <string name="fork_hint_modpack">Search for modpacks</string>
     <string name="fork_hint_shader">Search for shaders</string>
     <string name="fork_hint_resourcepack">Search for resource packs</string>
+    <string name="fork_friends_title">Friends</string>
+    <string name="fork_friends_you">Your Discord</string>
+    <string name="fork_friends_share">Tap to share your profile link</string>
+    <string name="fork_friends_unlink">Unlink Discord</string>
+    <string name="fork_friends_link">Link your Discord</string>
+    <string name="fork_friends_link_text">Add your Discord ID so friends can find you</string>
+    <string name="fork_friends_list">Friends</string>
+    <string name="fork_friends_empty">No friends yet. Tap + to add one from Discord.</string>
+    <string name="fork_friends_tap">Tap to open their Discord profile</string>
+    <string name="fork_friends_open">Open Discord profile</string>
+    <string name="fork_friends_remove">Remove</string>
+    <string name="fork_friends_find">Find players</string>
+    <string name="fork_friends_find_text">Join the DivineLauncher server</string>
+    <string name="fork_friends_no_discord">Could not open Discord</string>
+    <string name="fork_friends_id_hint">Discord user ID (numbers)</string>
+    <string name="fork_friends_id_help">In Discord turn on Developer Mode (Settings, Advanced), then long-press a profile and choose Copy User ID.</string>
+    <string name="fork_friends_id_bad">That ID does not look right (15 to 20 digits)</string>
+    <string name="fork_friends_name_hint">Your name</string>
+    <string name="fork_friends_nick_hint">Name for your list</string>
+    <string name="fork_friends_add">Add friend</string>
+    <string name="fork_friends_add_go">Add on Discord</string>
 </resources>
