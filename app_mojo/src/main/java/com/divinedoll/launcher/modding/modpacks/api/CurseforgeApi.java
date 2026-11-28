@@ -125,6 +125,7 @@ public class CurseforgeApi implements ModpackApi{
         String[] mcVersionNames = new String[length];
         String[] versionUrls = new String[length];
         String[] hashes = new String[length];
+        String[][] deps = new String[length][];
         for(int i = 0; i < allModDetails.size(); i++) {
             JsonObject modDetail = allModDetails.get(i);
             versionNames[i] = modDetail.get("displayName").getAsString();
@@ -144,8 +145,67 @@ public class CurseforgeApi implements ModpackApi{
 
             if(mcVersionNames[i] == null) mcVersionNames[i] = "";
             hashes[i] = getSha1FromModData(modDetail);
+            deps[i] = requiredDependencyIds(modDetail);
         }
-        return new ModDetail(item, versionNames, mcVersionNames, versionUrls, hashes);
+        ModDetail detail = new ModDetail(item, versionNames, mcVersionNames, versionUrls, hashes);
+        detail.requiredDeps = deps;
+        return detail;
+    }
+
+    private static String[] requiredDependencyIds(JsonObject file) {
+        ArrayList<String> ids = new ArrayList<>();
+        JsonArray list = GsonJsonUtils.getJsonArraySafe(file, "dependencies");
+        if(list != null) {
+            for(JsonElement e : list) {
+                JsonObject d = e.getAsJsonObject();
+                // relationType 3 is a required dependency
+                if(d.has("relationType") && d.get("relationType").getAsInt() == 3 && d.has("modId")) {
+                    ids.add(d.get("modId").getAsString());
+                }
+            }
+        }
+        return ids.toArray(new String[0]);
+    }
+
+    @Override
+    public int installDependencies(ModDetail modDetail, int selectedVersion, File folder, String gameVersion, String loader) throws IOException {
+        if(modDetail.requiredDeps == null || selectedVersion >= modDetail.requiredDeps.length) return 0;
+        java.util.HashSet<String> seen = new java.util.HashSet<>();
+        seen.add(modDetail.id);
+        return downloadDependencies(modDetail.requiredDeps[selectedVersion], gameVersion, loader, folder, 1, seen);
+    }
+
+    private int downloadDependencies(String[] ids, String gameVersion, String loader, File folder, int depth, java.util.Set<String> seen) {
+        int count = 0;
+        if(ids == null || depth > 3) return 0;
+        int loaderType = "forge".equals(loader) ? 1 : "fabric".equals(loader) ? 4 : "quilt".equals(loader) ? 5 : "neoforge".equals(loader) ? 6 : 0;
+        for(String id : ids) {
+            if(!seen.add(id)) continue;
+            try {
+                HashMap<String, Object> params = new HashMap<>();
+                params.put("pageSize", 30);
+                if(gameVersion != null) params.put("gameVersion", gameVersion);
+                if(loaderType != 0) params.put("modLoaderType", loaderType);
+                JsonObject response = mApiHandler.get("mods/" + id + "/files", params, JsonObject.class);
+                JsonArray data = GsonJsonUtils.getJsonArraySafe(response, "data");
+                if(data == null) continue;
+                JsonObject best = null;
+                for(JsonElement e : data) {
+                    JsonObject f = e.getAsJsonObject();
+                    if(f.get("isServerPack").getAsBoolean()) continue;
+                    if(best == null || f.get("fileDate").getAsString().compareTo(best.get("fileDate").getAsString()) > 0) best = f;
+                }
+                if(best == null) continue;
+                File target = new File(folder, FileUtils.escapeFileName(best.get("fileName").getAsString()));
+                if(!target.exists()) {
+                    com.divinedoll.launcher.utils.DownloadUtils.downloadFile(getDownloadUrl(best), target);
+                    count++;
+                }
+                count += downloadDependencies(requiredDependencyIds(best), gameVersion, loader, folder, depth + 1, seen);
+            } catch(Exception ignored) {
+            }
+        }
+        return count;
     }
 
     @Override

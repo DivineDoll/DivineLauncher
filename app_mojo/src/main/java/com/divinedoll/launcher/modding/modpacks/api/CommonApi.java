@@ -126,6 +126,12 @@ public class CommonApi implements ModpackApi {
         return getModpackApi(modDetail.apiSource).installModpack(modDetail, selectedVersion);
     }
 
+    @Override
+    public int installDependencies(ModDetail modDetail, int selectedVersion, File folder, String gameVersion, String loader) throws IOException {
+        ModpackApi api = getModpackApi(modDetail.apiSource);
+        return api == null ? 0 : api.installDependencies(modDetail, selectedVersion, folder, gameVersion, loader);
+    }
+
     public LoaderInstaller installLocalModpack(String modpackName, File modpackFile, String icon) throws IOException {
         short s = checkModpack(modpackFile);
         switch (s) {

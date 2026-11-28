@@ -24,7 +24,7 @@ import java.io.IOException;
  */
 public class ModInstaller {
 
-    public static void installSingleMod(Context context, ModDetail modDetail, int selectedVersion) {
+    public static void installSingleMod(Context context, ModpackApi api, ModDetail modDetail, int selectedVersion) {
         ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 0, R.string.global_waiting);
         MojoApplication.sExecutorService.execute(() -> {
             try {
@@ -55,7 +55,23 @@ public class ModInstaller {
                                 new DownloaderProgressWrapper(R.string.modpack_download_downloading_metadata,
                                         ProgressLayout.INSTALL_MODPACK)));
                 com.divinedoll.launcher.modding.modpacks.InstalledMods.mark(modDetail);
-                toast(R.string.fork_mod_installed);
+                int extra = 0;
+                if(!"shader".equals(modDetail.projectType) && !"resourcepack".equals(modDetail.projectType)) {
+                    try {
+                        String vid = instance.versionId;
+                        extra = api.installDependencies(modDetail, selectedVersion, modsDirectory,
+                                com.divinedoll.launcher.utils.Modrinth.gameVersionOf(vid),
+                                com.divinedoll.launcher.utils.Modrinth.loaderOf(vid));
+                    } catch (Exception ignored) {
+                    }
+                }
+                if(extra > 0) {
+                    final int n = extra;
+                    ContextExecutor.executeActivity(activity -> Toast.makeText(activity,
+                            activity.getString(R.string.fork_mod_installed_deps, n), Toast.LENGTH_LONG).show());
+                } else {
+                    toast(R.string.fork_mod_installed);
+                }
             } catch (IOException e) {
                 Tools.showErrorRemote(context, R.string.modpack_install_download_failed, e);
             } finally {

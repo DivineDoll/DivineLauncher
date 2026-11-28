@@ -51,7 +51,7 @@ public interface ModpackApi {
      */
     default void handleModpackInstallation(Context context, ModDetail modDetail, int selectedVersion) {
         if(!modDetail.isModpack) {
-            ModInstaller.installSingleMod(context, modDetail, selectedVersion);
+            ModInstaller.installSingleMod(context, this, modDetail, selectedVersion);
             return;
         }
         // Doing this here since when starting installation, the progress does not start immediately
@@ -64,6 +64,14 @@ public interface ModpackApi {
                 Tools.showErrorRemote(context, R.string.modpack_install_download_failed, e);
             }
         });
+    }
+
+    /**
+     * Download the required dependencies of a mod version into the given folder.
+     * @return how many files were downloaded
+     */
+    default int installDependencies(ModDetail modDetail, int selectedVersion, File folder, String gameVersion, String loader) throws IOException {
+        return 0;
     }
 
     LoaderInstaller installLocalModpack(String modpackName, File modpackFile, String icon) throws IOException;

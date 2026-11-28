@@ -104,6 +104,7 @@ public class ModrinthApi implements ModpackApi{
         String[] mcNames = new String[response.size()];
         String[] urls = new String[response.size()];
         String[] hashes = new String[response.size()];
+        String[][] deps = new String[response.size()][];
 
         for (int i=0; i<response.size(); ++i) {
             JsonObject version = response.get(i).getAsJsonObject();
@@ -116,6 +117,17 @@ public class ModrinthApi implements ModpackApi{
                 }
                 if(loaders.length() > 0) names[i] += " [" + loaders + "]";
             }
+            java.util.List<String> required = new java.util.ArrayList<>();
+            if(version.has("dependencies") && version.get("dependencies").isJsonArray()) {
+                for(com.google.gson.JsonElement de : version.getAsJsonArray("dependencies")) {
+                    JsonObject d = de.getAsJsonObject();
+                    if(d.has("dependency_type") && "required".equals(d.get("dependency_type").getAsString())
+                            && d.has("project_id") && !d.get("project_id").isJsonNull()) {
+                        required.add(d.get("project_id").getAsString());
+                    }
+                }
+            }
+            deps[i] = required.toArray(new String[0]);
             mcNames[i] = version.get("game_versions").getAsJsonArray().get(0).getAsString();
             urls[i] = version.get("files").getAsJsonArray().get(0).getAsJsonObject().get("url").getAsString();
             // Assume there may not be hashes, in case the API changes
@@ -129,7 +141,16 @@ public class ModrinthApi implements ModpackApi{
             hashes[i] = hashesMap.get("sha1").getAsString();
         }
 
-        return new ModDetail(item, names, mcNames, urls, hashes);
+        ModDetail detail = new ModDetail(item, names, mcNames, urls, hashes);
+        detail.requiredDeps = deps;
+        return detail;
+    }
+
+    @Override
+    public int installDependencies(ModDetail modDetail, int selectedVersion, File folder, String gameVersion, String loader) throws IOException {
+        if(modDetail.requiredDeps == null || selectedVersion >= modDetail.requiredDeps.length) return 0;
+        return com.divinedoll.launcher.utils.Modrinth.installDependencies(modDetail.requiredDeps[selectedVersion],
+                modDetail.id, gameVersion, loader, folder);
     }
 
     @Override

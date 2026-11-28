@@ -199,6 +199,22 @@ public final class Modrinth {
         }
     }
 
+    /** Downloads the required dependencies of a mod into the folder. Returns how many files were saved. */
+    public static int installDependencies(String[] projectIds, String selfId, String gv, String loader, File folder) {
+        Set<String> seen = new java.util.HashSet<>();
+        if(selfId != null) seen.add(selfId);
+        List<String> done = new java.util.ArrayList<>();
+        if(projectIds != null) {
+            for(String pid : projectIds) {
+                try {
+                    install(pid, gv, loader, folder, 1, seen, done);
+                } catch(IOException ignored) {
+                }
+            }
+        }
+        return done.size();
+    }
+
     private static AlertDialog busy(Activity act) {
         return new AlertDialog.Builder(act).setMessage(R.string.fork_mr_working).setCancelable(false).show();
     }
