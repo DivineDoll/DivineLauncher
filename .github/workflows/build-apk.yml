@@ -25,7 +25,13 @@ jobs:
           chmod +x ./gradlew
           ./gradlew :app_mojo:assembleDebug --no-daemon
 
+      - name: Collect APKs
+        run: |
+          mkdir -p apk
+          find . -path "*/build/outputs/apk/*" -name "*.apk" -exec cp {} apk/ \;
+          ls -l apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: DivineLauncher-debug
-          path: "**/build/outputs/apk/**/*.apk"
+          path: apk/*.apk
