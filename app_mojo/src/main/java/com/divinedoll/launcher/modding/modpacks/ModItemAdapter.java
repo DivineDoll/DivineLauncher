@@ -152,6 +152,20 @@ public class ModItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         private ModDetail mModDetail = null;
         private ModItem mModItem = null;
+        private CharSequence withLabel(ModItem item) {
+            String type;
+            if("modpack".equals(item.projectType) || (item.projectType == null && item.isModpack)) type = "Modpack";
+            else if("shader".equals(item.projectType)) type = "Shader";
+            else if("resourcepack".equals(item.projectType)) type = "Resource pack";
+            else type = "Mod";
+            String label = item.loaders == null ? type : type + " \u00b7 " + item.loaders;
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(label);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(com.divinedoll.launcher.utils.AccentColor.get()), 0, label.length(), 0);
+            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, label.length(), 0);
+            sb.append('\n').append(item.description == null ? "" : item.description);
+            return sb;
+        }
+
         private final TextView mTitle, mDescription;
         private final ImageView mIconView, mSourceView;
         private View mExtendedLayout;
@@ -268,7 +282,7 @@ public class ModItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             mSourceView.setImageResource(getSourceDrawable(item.apiSource));
             mTitle.setText(InstalledMods.has(item)
                     ? item.title + "  \u2713 " + mTitle.getContext().getString(R.string.fork_installed) : item.title);
-            mDescription.setText(item.description);
+            mDescription.setText(withLabel(item));
 
             if(hasExtended()){
                 closeDetailedView();
@@ -304,7 +318,7 @@ public class ModItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         private void closeDetailedView(){
             mExtendedLayout.setVisibility(View.GONE);
-            mDescription.setMaxLines(3);
+            mDescription.setMaxLines(4);
         }
 
         private void setDetailedStateDefault() {

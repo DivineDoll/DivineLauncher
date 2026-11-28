@@ -10,6 +10,8 @@ public class ModItem extends ModSource {
     public String imageUrl;
     /** mod, modpack, shader or resourcepack; null for older items (mods and modpacks). */
     public String projectType;
+    /** Loaders the project supports, like "Fabric · Forge", or null when the source does not say. */
+    public String loaders;
 
     public ModItem(int apiSource, boolean isModpack, String id, String title, String description, String imageUrl) {
         this.apiSource = apiSource;

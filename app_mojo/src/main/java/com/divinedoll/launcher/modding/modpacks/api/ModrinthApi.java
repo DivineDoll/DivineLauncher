@@ -85,6 +85,16 @@ public class ModrinthApi implements ModpackApi{
                     hit.get("icon_url") == null || hit.get("icon_url").isJsonNull() ? "" : hit.get("icon_url").getAsString()
             );
             built.projectType = hit.get("project_type").getAsString();
+            if(hit.has("categories") && hit.get("categories").isJsonArray()) {
+                java.util.List<String> found = new java.util.ArrayList<>();
+                java.util.List<String> cats = new java.util.ArrayList<>();
+                for(com.google.gson.JsonElement c : hit.getAsJsonArray("categories")) cats.add(c.getAsString());
+                if(cats.contains("fabric")) found.add("Fabric");
+                if(cats.contains("forge")) found.add("Forge");
+                if(cats.contains("neoforge")) found.add("NeoForge");
+                if(cats.contains("quilt")) found.add("Quilt");
+                if(!found.isEmpty()) built.loaders = android.text.TextUtils.join(" \u00b7 ", found);
+            }
             items[i] = built;
         }
         if(modrinthSearchResult == null) modrinthSearchResult = new ModrinthSearchResult();

@@ -61,7 +61,7 @@
         android:layout_marginEnd="@dimen/padding_medium"
         android:layout_marginBottom="@dimen/padding_moderate"
         android:ellipsize="end"
-        android:maxLines="3"
+        android:maxLines="4"
 
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"

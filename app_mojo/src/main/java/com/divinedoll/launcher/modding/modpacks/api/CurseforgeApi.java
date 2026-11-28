@@ -101,6 +101,22 @@ public class CurseforgeApi implements ModpackApi{
                     dataElement.get("summary").getAsString(),
                     dataElement.get("logo") == null || dataElement.get("logo").isJsonNull() ? "" : dataElement.getAsJsonObject("logo").get("thumbnailUrl").getAsString());
             modItem.projectType = searchFilters.type();
+            JsonArray indexes = GsonJsonUtils.getJsonArraySafe(dataElement, "latestFilesIndexes");
+            if(indexes != null) {
+                java.util.TreeSet<String> found = new java.util.TreeSet<>();
+                for(JsonElement e : indexes) {
+                    JsonObject idx = e.getAsJsonObject();
+                    if(!idx.has("modLoader") || idx.get("modLoader").isJsonNull()) continue;
+                    switch(idx.get("modLoader").getAsInt()) {
+                        case 1: found.add("Forge"); break;
+                        case 4: found.add("Fabric"); break;
+                        case 5: found.add("Quilt"); break;
+                        case 6: found.add("NeoForge"); break;
+                        default: break;
+                    }
+                }
+                if(!found.isEmpty()) modItem.loaders = android.text.TextUtils.join(" \u00b7 ", found);
+            }
             modItemList.add(modItem);
         }
         if(curseforgeSearchResult == null) curseforgeSearchResult = new CurseforgeSearchResult();
