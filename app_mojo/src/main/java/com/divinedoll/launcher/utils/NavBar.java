@@ -44,10 +44,10 @@ import com.divinedoll.launcher.prefs.screens.LauncherPreferenceFragment;
  */
 public final class NavBar {
     private static final int HOME = 0, INSTALLS = 1, MODS = 2, SKINS = 4, SERVERS = 5, LAN = 6,
-            CONTROLS = 7, SETTINGS = 8, PATCH = 9, DOWNLOADS = 10, DISCORD = 11, REPORT = 12, FRIENDS = 13;
+            CONTROLS = 7, SETTINGS = 8, PATCH = 9, DOWNLOADS = 10, DISCORD = 11, REPORT = 12;
     private static final int IDLE = 0xFFB8B8B8;
 
-    private static final int[] DRAWER = {HOME, INSTALLS, MODS, SKINS, SERVERS, DOWNLOADS, SETTINGS, LAN, CONTROLS, PATCH, FRIENDS, DISCORD, REPORT};
+    private static final int[] DRAWER = {HOME, INSTALLS, MODS, SKINS, SERVERS, DOWNLOADS, SETTINGS, LAN, CONTROLS, PATCH, DISCORD, REPORT};
     private static final int[] BAR = {HOME, INSTALLS, MODS, SKINS};
 
     private final LauncherActivity act;
@@ -95,7 +95,6 @@ public final class NavBar {
             case PATCH: return R.drawable.ic_dl_img;
             case DISCORD: return R.drawable.ic_dl_discord;
             case REPORT: return R.drawable.ic_dl_more;
-            case FRIENDS: return R.drawable.ic_dl_user;
             default: return R.drawable.ic_dl_gear;
         }
     }
@@ -113,7 +112,6 @@ public final class NavBar {
             case PATCH: return R.string.fork_patch_title;
             case DISCORD: return R.string.fork_discord_title;
             case REPORT: return R.string.fork_report_title;
-            case FRIENDS: return R.string.fork_friends_title;
             default: return R.string.fork_settings_title;
         }
     }
@@ -427,7 +425,6 @@ public final class NavBar {
             case SERVERS: swap(ServersFragment.class, ServersFragment.TAG, null); break;
             case DOWNLOADS: swap(com.divinedoll.launcher.fragments.DownloadsFragment.class, com.divinedoll.launcher.fragments.DownloadsFragment.TAG, null); break;
             case LAN: swap(LanFragment.class, LanFragment.TAG, null); break;
-            case FRIENDS: swap(com.divinedoll.launcher.fragments.FriendsFragment.class, com.divinedoll.launcher.fragments.FriendsFragment.TAG, null); break;
             case SETTINGS: swap(LauncherPreferenceFragment.class, LauncherActivity.SETTING_FRAGMENT_TAG, null); break;
             case CONTROLS: act.startActivity(new Intent(act, CustomControlsActivity.class)); break;
             case DISCORD: openDiscord(act); break;
@@ -454,7 +451,6 @@ public final class NavBar {
         else if (f instanceof ServersFragment) dest = SERVERS;
         else if (f instanceof LanFragment) dest = LAN;
         else if (f instanceof com.divinedoll.launcher.fragments.DownloadsFragment) dest = DOWNLOADS;
-        else if (f instanceof com.divinedoll.launcher.fragments.FriendsFragment || f instanceof com.divinedoll.launcher.fragments.ChatFragment) dest = FRIENDS;
         else if (f instanceof LauncherPreferenceFragment) dest = SETTINGS;
         else if (f instanceof com.divinedoll.launcher.fragments.PatchNotesFragment) dest = PATCH;
         else dest = -1; // sub screens keep no selection
