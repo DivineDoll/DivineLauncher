@@ -59,6 +59,30 @@ public class LauncherPreferenceMiscellaneousFragment extends LauncherPreferenceF
                 editText.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
             });
         }
+        androidx.preference.Preference mcpSwitch = findPreference(com.divinedoll.launcher.utils.McpServer.PREF_ENABLED);
+        if(mcpSwitch != null) {
+            mcpSwitch.setOnPreferenceChangeListener((pref, value) -> {
+                if(Boolean.TRUE.equals(value)) com.divinedoll.launcher.utils.McpServer.start(requireContext());
+                else com.divinedoll.launcher.utils.McpServer.stop();
+                return true;
+            });
+        }
+        androidx.preference.Preference mcpInfo = findPreference("mcp_info");
+        if(mcpInfo != null) {
+            mcpInfo.setOnPreferenceClickListener(pref -> {
+                String url = com.divinedoll.launcher.utils.McpServer.localUrl();
+                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.fork_mcp_info_title)
+                        .setMessage(getString(R.string.fork_mcp_info_text, url))
+                        .setPositiveButton(R.string.fork_mcp_copy, (d, w) -> {
+                            android.content.ClipboardManager cm = (android.content.ClipboardManager) requireContext().getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("MCP", url));
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                return true;
+            });
+        }
         setupCacheClearPreference();
         setupMicrophoneRequestPreference();
         updateVisibility();

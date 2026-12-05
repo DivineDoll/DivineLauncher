@@ -556,6 +556,7 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        com.divinedoll.launcher.utils.McpServer.autoStart(requireContext());
         view.post(this::runSetupWizard);
         refreshHome();
     }

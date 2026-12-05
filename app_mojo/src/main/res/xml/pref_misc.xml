@@ -35,6 +35,17 @@
             android:summary="@string/fork_cf_key_summary"
             android:title="@string/fork_cf_key_title" />
         <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_px_file_dl"
+            android:key="mcp_enabled"
+            android:summary="@string/fork_mcp_summary"
+            android:title="@string/fork_mcp_title" />
+        <androidx.preference.Preference
+            android:icon="@drawable/ic_px_file_dl"
+            android:key="mcp_info"
+            android:summary="@string/fork_mcp_info_summary"
+            android:title="@string/fork_mcp_info_title" />
+        <SwitchPreferenceCompat
             android:defaultValue="true"
             android:icon="@drawable/ic_px_verify_hash"
             android:key="verifyManifest"

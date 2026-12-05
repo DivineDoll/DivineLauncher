@@ -359,6 +359,14 @@
     <string name="fork_mod_installed_deps">Mod instalado con %d mods necesarios</string>
     <string name="fork_cf_key_title">Clave API de CurseForge</string>
     <string name="fork_cf_key_summary">Opcional. Pega tu propia clave para usar CurseForge en mods y contenido Bedrock. Déjalo vacío para usar la que trae esta versión.</string>
+    <string name="fork_mcp_title">Servidor MCP (experimental)</string>
+    <string name="fork_mcp_summary">Permite que Claude se conecte a este launcher por un túnel que tú inicias. Apagado por defecto.</string>
+    <string name="fork_mcp_info_title">Dirección MCP</string>
+    <string name="fork_mcp_info_summary">Muestra la dirección para pegar en Claude</string>
+    <string name="fork_mcp_info_text">Inicia un túnel hacia esta dirección desde Termux, por ejemplo:\n\ncloudflared tunnel --url http://127.0.0.1:8765\n\nLuego añade en Claude, como conector, la dirección https pública más la ruta de abajo. Quien tenga la dirección completa puede usar el launcher, así que no la compartas.\n\nRuta: %1$s</string>
+    <string name="fork_mcp_confirm_title">¿Permitir esta acción?</string>
+    <string name="fork_mcp_allow">Permitir</string>
+    <string name="fork_mcp_copy">Copiar</string>
     <string name="fork_mod_no_download">Este mod no permite la descarga directa</string>
     <string name="fork_tab_mods">Mods</string>
     <string name="fork_tab_modpacks">Modpacks</string>
